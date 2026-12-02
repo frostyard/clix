@@ -166,20 +166,38 @@ single-commit PR, that commit's subject — becomes the `main` commit that svu
 versions and the release changelog groups by. See
 [Pull requests](#pull-requests) below for the full process.
 
-## Release
+## Releases and dependencies
 
-`make bump` runs `make check`, refuses a dirty tree, tags the next semantic
-version with `svu next` (`.svu.yml`: `v` prefix, conventional-commit
-derived, `v0` allowed), and pushes the tag. The tag push runs
-`.github/workflows/release.yml`, which runs GoReleaser Pro against
-`.goreleaser.yaml`: builds are skipped (clix is a library — no binaries,
-archives, or packages), so the workflow publishes the GitHub release with a
-changelog grouped by conventional-commit type. Consumers upgrade with
-`go get github.com/frostyard/clix@<tag>`. Never run `make bump`, `gh release`,
-or push a tag as an agent — releasing is a maintainer act
-(`.claude/settings.json` denies `gh release`; `policies/agent-governance.json`
-marks `.goreleaser.yaml`, `.svu.yml`, and `.github/workflows/release.yml`
-review-required at high risk).
+- **Tag format:** `vMAJOR.MINOR.PATCH`, selected by `svu next` from
+  [`.svu.yml`](.svu.yml): `v` prefix, Conventional Commits, `v0` allowed, and
+  no tag-pattern restriction ([tags](https://github.com/frostyard/clix/tags)).
+- **How a release starts:** a maintainer runs [`make bump`](Makefile) on a
+  clean tree. It runs `make check`, creates an annotated `vX.Y.Z` tag, and
+  pushes it; the tag push runs
+  [`.github/workflows/release.yml`](.github/workflows/release.yml).
+- **Who tags:** maintainers only. Agents never run `make bump`, `gh release`,
+  or push a tag. `.claude/settings.json` denies `gh release`, and
+  `policies/agent-governance.json` marks [`.goreleaser.yaml`](.goreleaser.yaml),
+  [`.svu.yml`](.svu.yml), and the release workflow review-required at high
+  risk.
+- **Version rule:** Conventional Commits, with the version derived by
+  `svu next`; `make bump` checks a clean tree before tagging.
+- **Release artifacts:** clix is a library. `.goreleaser.yaml` sets
+  `builds: - skip: true`, so no binaries, archives, or packages are produced.
+  GoReleaser Pro publishes the GitHub release and a changelog grouped by
+  conventional-commit type. Consumers upgrade with
+  `go get github.com/frostyard/clix@<tag>`.
+- **Internal dependencies:** [`go.mod`](go.mod) has a direct dependency on
+  `github.com/frostyard/std` (`v0.5.1` at this revision).
+- **External pins:** Dependabot proposes monthly grouped updates for Go modules
+  and GitHub Actions ([`dependabot.yml`](.github/dependabot.yml)). The Go
+  toolchain comes from `go.mod`'s `go` line; golangci-lint is pinned in
+  [`mise.toml`](mise.toml) and `mise.lock`. Workflow actions are pinned to
+  commit SHAs.
+- **Who uses this repository:** Frostyard CLIs consume clix, including
+  [frostyard/updex](https://github.com/frostyard/updex/blob/main/go.mod) on its
+  default branch. A consumer's own clix and std pins move independently and are
+  not clix release facts.
 
 ## Documentation
 
