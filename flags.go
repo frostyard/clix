@@ -138,15 +138,11 @@ func checkReserved(root, cmd *cobra.Command, persistent bool, f commonFlag) erro
 	if persistent {
 		set = cmd.PersistentFlags()
 	}
-	who := "root command"
-	if cmd != root {
-		who = fmt.Sprintf("command %q", cmd.CommandPath())
-	}
 	if existing := set.Lookup(f.name); existing != nil {
 		if cmd == root && ownedByClix(existing, f) {
 			return nil
 		}
-		return fmt.Errorf("clix: %s already defines flag --%s", who, f.name)
+		return fmt.Errorf("clix: %s already defines flag --%s", commandLabel(root, cmd), f.name)
 	}
 	if f.shorthand == "" {
 		return nil
@@ -155,9 +151,20 @@ func checkReserved(root, cmd *cobra.Command, persistent bool, f commonFlag) erro
 		if cmd == root && ownedByClix(other, f) {
 			return nil
 		}
-		return fmt.Errorf("clix: %s already defines shorthand -%s (used by --%s)", who, f.shorthand, other.Name)
+		return fmt.Errorf("clix: %s already defines shorthand -%s (used by --%s)", commandLabel(root, cmd), f.shorthand, other.Name)
 	}
 	return nil
+}
+
+// commandLabel names cmd the way a reserved-flag diagnostic does: the root
+// command is "root command", any other command is named by its command path.
+// It is called only on a collision path, so a successful scan computes no
+// command path string at all.
+func commandLabel(root, cmd *cobra.Command) string {
+	if cmd == root {
+		return "root command"
+	}
+	return fmt.Sprintf("command %q", cmd.CommandPath())
 }
 
 // BindViper binds the common flags (--json, --verbose, --dry-run, --silent) to
