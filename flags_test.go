@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
 )
 
@@ -93,6 +94,38 @@ func TestBindViper(t *testing.T) {
 		if !viper.GetBool(name) {
 			t.Errorf("viper key %q not bound to --%s: GetBool = false after flag set", name, name)
 		}
+	}
+}
+
+// TestRegisterFlags_CollisionNamesCommandAsScanned pins the ordering a
+// reserved-flag diagnostic depends on: checkReserved captures the command path
+// before its flag lookup, because pflag runs a consumer's NormalizeFunc inside
+// that lookup and the callback may rewrite the command's Use. The message must
+// name the command as the scan found it ("root before"), not the name the
+// normalizer leaves behind ("root after"). A CLI may install such a
+// normalizer; the scan is not allowed to observe its side effect.
+func TestRegisterFlags_CollisionNamesCommandAsScanned(t *testing.T) {
+	t.Cleanup(func() { JSONOutput, Verbose, DryRun, Silent = false, false, false, false })
+
+	root := &cobra.Command{Use: "root", RunE: func(*cobra.Command, []string) error { return nil }}
+	child := &cobra.Command{Use: "before", RunE: func(*cobra.Command, []string) error { return nil }}
+	child.PersistentFlags().Bool("json", false, "custom flag")
+	armed := false
+	child.PersistentFlags().SetNormalizeFunc(func(_ *pflag.FlagSet, name string) pflag.NormalizedName {
+		if armed && name == "json" {
+			child.Use = "after"
+		}
+		return pflag.NormalizedName(name)
+	})
+	root.AddCommand(child)
+	armed = true
+
+	err := runNoPanic(t, &App{Version: "1.0.0"}, root)
+	if err == nil {
+		t.Fatal("Run() = nil error, want a reserved-flag collision for --json")
+	}
+	if want := `clix: command "root before" already defines flag --json`; err.Error() != want {
+		t.Errorf("Run() error = %q, want %q", err.Error(), want)
 	}
 }
 

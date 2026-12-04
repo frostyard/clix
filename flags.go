@@ -138,15 +138,21 @@ func checkReserved(root, cmd *cobra.Command, persistent bool, f commonFlag) erro
 	if persistent {
 		set = cmd.PersistentFlags()
 	}
-	who := "root command"
-	if cmd != root {
-		who = fmt.Sprintf("command %q", cmd.CommandPath())
+	// The command identity a diagnostic would name is read here, before the
+	// flag lookup, and not when the diagnostic is built: a consumer's pflag
+	// NormalizeFunc runs inside Lookup and may rewrite the command's Use, and
+	// the message must name the command as the scan found it. Only the
+	// formatting and quoting of that captured path wait for a collision.
+	rootCommand := cmd == root
+	commandPath := ""
+	if !rootCommand {
+		commandPath = cmd.CommandPath()
 	}
 	if existing := set.Lookup(f.name); existing != nil {
 		if cmd == root && ownedByClix(existing, f) {
 			return nil
 		}
-		return fmt.Errorf("clix: %s already defines flag --%s", who, f.name)
+		return fmt.Errorf("clix: %s already defines flag --%s", collisionLabel(rootCommand, commandPath), f.name)
 	}
 	if f.shorthand == "" {
 		return nil
@@ -155,9 +161,19 @@ func checkReserved(root, cmd *cobra.Command, persistent bool, f commonFlag) erro
 		if cmd == root && ownedByClix(other, f) {
 			return nil
 		}
-		return fmt.Errorf("clix: %s already defines shorthand -%s (used by --%s)", who, f.shorthand, other.Name)
+		return fmt.Errorf("clix: %s already defines shorthand -%s (used by --%s)", collisionLabel(rootCommand, commandPath), f.shorthand, other.Name)
 	}
 	return nil
+}
+
+// collisionLabel renders the command a reserved-flag diagnostic names, from
+// the identity checkReserved captured before its flag lookup: the root
+// command reads "root command", a subcommand its quoted command path.
+func collisionLabel(rootCommand bool, commandPath string) string {
+	if rootCommand {
+		return "root command"
+	}
+	return fmt.Sprintf("command %q", commandPath)
 }
 
 // BindViper binds the common flags (--json, --verbose, --dry-run, --silent) to

@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-04",
+  "scope": "flags",
+  "correction": "A reserved-flag diagnostic must capture the command path before the flag lookup rather than when it builds the message: pflag runs a consumer's NormalizeFunc inside Lookup, and that callback may rewrite the command's Use, so formatting the label afterwards names a command the scan never checked",
+  "evidence": "A probe whose root is Use=root and whose child is Use=before with a persistent --json flag and a NormalizeFunc rewriting the child's Use to after printed command \"root after\" instead of command \"root before\"; pinned by TestRegisterFlags_CollisionNamesCommandAsScanned in flags_test.go",
+  "promoted_to": "flags_test.go"
+}
