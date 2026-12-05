@@ -94,10 +94,12 @@ runs, `make check` the developer gate that may format, and `make ci` the
 canonical gate (it runs `verify` as its prerequisite, then the
 docs-integrity gate, the race detector, the coverage-instrumented tests and
 the 95.0% floor) that CI's `Unit Tests` job runs (core ADR-0022, ADR-0073
-form 1). Run `make check` before opening a pull request and `make ci` before
-you call it ready. CI additionally runs the security scan
-(`govulncheck ./...`) and release config validation, which have no `make`
-counterpart.
+form 1). Run `make ci` before pushing or opening a pull request — it is
+the local gate, and CI's `Unit Tests` job runs the same command. `make
+check` is the optional formatting and developer loop (it may rewrite
+files): use it while developing, then run `make ci` before the push. CI
+additionally runs the security scan (`govulncheck ./...`) and release
+config validation, which have no `make` counterpart.
 
 ## Architecture
 

@@ -127,12 +127,16 @@ change regardless of automated results.
 
 ## Operational notes
 
-Re-run every gate locally before pushing:
+Run the canonical gate locally before pushing or opening a pull request:
 
 ```
-make check
-node scripts/check-docs.mjs
+make ci
 ```
+
+`make ci` includes `node scripts/check-docs.mjs`, so do not rely on a
+standalone checker run. `make check` remains the optional formatting and
+developer loop (it may rewrite files); use it while developing, then run
+`make ci` before the push.
 
 Failure modes: a broken alias or missing index line fails docs-gate (fix the
 canonical target or the index, never the alias); a lint finding after
