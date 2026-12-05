@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-05",
+  "scope": "ci",
+  "correction": "Contributors must run the canonical `make ci` gate before pushing or opening a pull request; `make check` is only the optional formatting and developer loop, and the docs-integrity check runs inside `make ci` rather than only as a standalone command",
+  "evidence": "frostyard/clix#144, blocking cross-review finding at head 0b619ac: AGENTS.md deferred `make ci` until readiness and docs/design/quality-loop.md told contributors to re-run only `make check` and the standalone checker before pushing",
+  "promoted_to": "AGENTS.md"
+}

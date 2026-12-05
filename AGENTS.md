@@ -54,7 +54,7 @@ improvising, whichever agent you are:
   warns when the installed version differs, and fails on findings; CI
   installs the same lock through `jdx/mise-action`
 - [`svu`](https://github.com/caarlos0/svu) for `make bump`; Node ≥ 20 for
-  the docs-integrity gate
+  `make ci`, whose docs-integrity step runs `node scripts/check-docs.mjs`
 
 clix is a library: there is no binary to build or install. Building and
 testing needs nothing beyond the Go toolchain (the e2e suite builds its own
@@ -70,8 +70,7 @@ make lint            # run golangci-lint (.golangci.yml; fails if not installed,
 make check           # fmt + lint + test + coverage floor (developer gate: may format)
 make verify          # tidy diff, gofmt -l, vet, lint at the mise.toml pin, tests
                      # (credential-free, non-mutating: what a read-only reviewer runs)
-make ci              # the canonical gate: `verify` first, then the race detector, the
-                     # coverage-instrumented tests and the 95.0% floor (what CI runs)
+make ci              # the canonical gate: `verify` first, then docs integrity, race, coverage tests and the 95.0% floor (what CI runs)
 make coverage-check  # enforce the 95.0% statement-coverage floor and reject any 0.0%-covered
                      # function on coverage.out (scripts/check-coverage.sh)
 make test-coverage-check   # self-test scripts/check-coverage.sh with fixture profiles
@@ -83,18 +82,18 @@ make bump            # tag next semver with svu and push (the tag push publishes
 make help            # list all targets
 go test -v -run TestName ./...  # run a single test
 go test -v ./tests/e2e/...      # end-to-end suite alone
-node scripts/check-docs.mjs     # docs-integrity gate (index, links, aliases, CI job inventory)
+node scripts/check-docs.mjs     # docs-integrity gate (index, links, aliases, CI inventory; make ci step)
 ```
 
 `make verify` / `make check` / `make ci` is core ADR-0044's gate triad:
 `make verify` is the credential-free, non-mutating gate a read-only reviewer
 runs, `make check` the developer gate that may format, and `make ci` the
-canonical gate (it runs `verify` as its prerequisite, then the race detector,
-the coverage-instrumented tests and the 95.0% floor) that CI's `Unit Tests`
-job runs (core ADR-0022, ADR-0073 form 1). Run `make check` before opening a
-pull request and `make ci` before you call it ready. CI additionally runs the
-docs gate, the security scan (`govulncheck ./...`), and release config
-validation, which have no `make` counterpart.
+canonical gate (it runs `verify` as its prerequisite, then docs integrity,
+the race detector, the coverage tests and the 95.0% floor) that CI's Unit
+Tests job runs (core ADR-0022, ADR-0073 form 1). Run `make ci` before
+pushing or opening a pull request; `make check` is the optional formatting
+and developer loop. CI additionally runs the security scan and release
+config validation, which have no `make` counterpart.
 
 ## Architecture
 
@@ -205,8 +204,7 @@ versions and the release changelog groups by. See
 
 **docs/ tree** All repository documentation lives in the single `docs/` tree, in frostyard/core's four-category shape per [frostyard/core ADR-0025](https://github.com/frostyard/core/blob/main/docs/adr/0025-consolidate-repository-docs-into-docs.md) (formerly the separate `yeti/` AI-docs directory): `docs/adr/` (why — repo-local decisions), `docs/design/` (how it fits together), `docs/specs/` (exact contracts), `docs/plans/` (order of work), indexed in [docs/README.md](docs/README.md). [docs/design/overview.md](docs/design/overview.md) is the entry point — read it for codebase context before performing tasks. New repo-local decisions get an ADR in `docs/adr/` (start from its `TEMPLATE.md`); org-wide decisions belong in frostyard/core — see [docs/org-adrs.md](docs/org-adrs.md). Write these docs to be maximally useful to an AI agent understanding the codebase — detailed architecture, patterns, and decision rationale rather than user-facing guides.
 
-**docs-integrity gate** `node scripts/check-docs.mjs` (the `docs-gate` CI
-job) fails on any unindexed doc in the four categories, any dead relative
+**docs-integrity gate** `node scripts/check-docs.mjs` (the `Docs integrity` CI job and the `make ci` step) fails on any unindexed doc in the four categories, any dead relative
 link in `AGENTS.md`/`README.md`/`docs/`/`.github/prompts/`/`.memory/`/
 `tests/e2e/`, any broken/repo-escaping symlink, or drift between the CI job
 inventory in `.github/workflows/ci.yml` and `docs/design/overview.md`; thresholds in
@@ -265,8 +263,8 @@ file each under `.memory/corrections/`, drained into `docs/`).
 2. Keep changes focused; unrelated fixes belong in a separate PR.
 3. Use Conventional Commits for commit messages **and the pull request
    title** (see [Commits & Pull Requests](#commits--pull-requests)).
-4. Run `make check` and `node scripts/check-docs.mjs` and make sure they
-   pass; `go mod tidy` must leave `go.mod`/`go.sum` unchanged.
+4. Run `make ci` (verify, docs integrity, race, coverage and floor) and make
+   sure it passes; `go mod tidy` must leave `go.mod`/`go.sum` unchanged.
 5. Update the documentation and add tests for your change (a `_test.go`
    next to the source file; `tests/e2e/` for behavior only a built binary
    shows).

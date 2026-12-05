@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-05",
+  "scope": "ci",
+  "correction": "Issue triage must run `make ci` before proposing a change, because it includes the docs-integrity gate; a conditional standalone `node scripts/check-docs.mjs` is not the local gate",
+  "evidence": "frostyard/clix#144, round-3 blocking cross-review finding at head b25accb: .github/prompts/issue-triage.prompt.md step 5 still required `make check` plus a conditional standalone docs check",
+  "promoted_to": ".github/prompts/issue-triage.prompt.md"
+}
