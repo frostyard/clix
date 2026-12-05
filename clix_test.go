@@ -276,10 +276,8 @@ func TestRunReservedShorthandCollisionReturnsError(t *testing.T) {
 	if err == nil {
 		t.Fatal("Run() = nil error, want reserved-shorthand collision error")
 	}
-	for _, want := range []string{"clix:", "-n", "--name"} {
-		if !strings.Contains(err.Error(), want) {
-			t.Errorf("Run() error = %q, want it to mention %q", err, want)
-		}
+	if got, want := err.Error(), "clix: root command already defines shorthand -n (used by --name)"; got != want {
+		t.Errorf("Run() error = %q, want %q", got, want)
 	}
 	if cmd.PersistentFlags().Lookup("dry-run") != nil {
 		t.Error("--dry-run was registered despite the shorthand collision")
@@ -297,8 +295,8 @@ func TestRunReservedNameCollisionReturnsError(t *testing.T) {
 	if err == nil {
 		t.Fatal("Run() = nil error, want reserved-flag collision error")
 	}
-	if !strings.Contains(err.Error(), "--json") || !strings.Contains(err.Error(), "clix:") {
-		t.Errorf("Run() error = %q, want it to name --json", err)
+	if got, want := err.Error(), "clix: root command already defines flag --json"; got != want {
+		t.Errorf("Run() error = %q, want %q", got, want)
 	}
 }
 
