@@ -25,8 +25,7 @@ Use this prompt when triaging a new GitHub issue or bug report for clix.
    smallest fix that makes it pass.
 4. Keep the API surface stable: every Frostyard CLI depends on it, so a
    breaking change needs an explicit rationale and a `feat!`/`fix!` commit.
-5. Run `make check` (and `node scripts/check-docs.mjs` if docs changed)
-   before proposing the change.
+5. Run `make ci` before proposing the change; it includes the docs-integrity gate.
 6. If the fix reveals a durable architectural fact or pitfall, fold it into
    the right `docs/` page (or drop a note in `.memory/`) so future agents
    avoid repeating the mistake.
