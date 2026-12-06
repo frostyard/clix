@@ -167,9 +167,9 @@ versions and the release changelog groups by. See
 
 ## Releases and dependencies
 
-- **Tag format:** `vMAJOR.MINOR.PATCH`, selected by `svu next` from
-  [`.svu.yml`](.svu.yml): `v` prefix, Conventional Commits, `v0` allowed, and
-  no tag-pattern restriction ([tags](https://github.com/frostyard/clix/tags)).
+This section is the canonical release procedure; the design docs link here
+rather than restating it.
+
 - **How a release starts:** a maintainer runs [`make bump`](Makefile) on a
   clean tree. It runs `make check`, creates an annotated `vX.Y.Z` tag, and
   pushes it; the tag push runs
@@ -179,15 +179,26 @@ versions and the release changelog groups by. See
   `policies/agent-governance.json` marks [`.goreleaser.yaml`](.goreleaser.yaml),
   [`.svu.yml`](.svu.yml), and the release workflow review-required at high
   risk.
-- **Version rule:** Conventional Commits, with the version derived by
-  `svu next`; `make bump` checks a clean tree before tagging.
+- **Tag and version:** `vMAJOR.MINOR.PATCH`, derived by `svu next` from the
+  Conventional Commits since the last tag, per [`.svu.yml`](.svu.yml): `v`
+  prefix, Conventional Commits, `v0` allowed, and no tag-pattern restriction
+  ([tags](https://github.com/frostyard/clix/tags)); `make bump` checks a
+  clean tree before tagging. Per `svu next --help`, `v0: true` prevents
+  major version increments while the current version is still v0, and
+  `always: true` increments the patch when no commits trigger a version
+  change. `svu` must be installed on `PATH` for `make bump`; it is a PATH
+  prerequisite, not a version pinned in this repository.
 - **Release artifacts:** clix is a library. `.goreleaser.yaml` sets
   `builds: - skip: true`, so no binaries, archives, or packages are produced.
   GoReleaser Pro publishes the GitHub release and a changelog grouped by
-  conventional-commit type. Consumers upgrade with
-  `go get github.com/frostyard/clix@<tag>`.
+  conventional-commit type. The release workflow runs the GoReleaser Pro
+  binary at the `~> v2` range — a range, unlike the workflow's SHA-pinned
+  actions or the exact tool pins in `mise.toml`. CI's `Release config` job
+  validates `.goreleaser.yaml` before merge; `make release-check` runs the
+  same `goreleaser check` locally only when goreleaser happens to be
+  installed. Consumers upgrade with `go get github.com/frostyard/clix@<tag>`.
 - **Internal dependencies:** [`go.mod`](go.mod) has a direct dependency on
-  `github.com/frostyard/std` (`v0.5.1` at this revision).
+  `github.com/frostyard/std`; `go.mod` names its current version.
 - **External pins:** Dependabot proposes monthly grouped updates for Go modules
   and GitHub Actions ([`dependabot.yml`](.github/dependabot.yml)). The Go
   toolchain comes from `go.mod`'s `go` line; golangci-lint is pinned in
