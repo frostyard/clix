@@ -109,14 +109,12 @@ PR template ──► review rubric ──► CI gates ──► corrections ─
 
 ## Release flow
 
-`make bump` runs `make check`, refuses a dirty tree, tags the next semantic
-version with `svu next` (`.svu.yml`: `v` prefix, conventional-commit
-derived, `v0` allowed), and pushes the tag. The tag push runs
-[.github/workflows/release.yml](../../.github/workflows/release.yml), which
-runs GoReleaser Pro against [.goreleaser.yaml](../../.goreleaser.yaml):
-builds are skipped (clix is a library), so the only output is the GitHub
-release with a changelog grouped by conventional-commit type. Consumers pick
-the release up with `go get github.com/frostyard/clix@<tag>`.
+The canonical release procedure lives in
+[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies).
+This loop's stake in that path is the *Release config* gate above: it
+validates the same `.goreleaser.yaml` that
+[.github/workflows/release.yml](../../.github/workflows/release.yml) runs,
+before merge rather than on a tag push.
 
 ## Human oversight
 

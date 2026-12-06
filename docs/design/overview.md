@@ -33,7 +33,7 @@ There are no subpackages or internal directories apart from the two test package
 | `github.com/charmbracelet/x/term` v0.2.2 | `IsTerminal`, the same terminal check fang's default error handler uses |
 | `spf13/cobra` v1.10.2 | Command tree and flag parsing |
 | `spf13/viper` v1.21.0 | Optional config binding via `BindViper()` |
-| `frostyard/std` v0.3.0 (`reporter` subpackage) | `Reporter` interface and concrete implementations (`TextReporter`, `JSONReporter`, `NoopReporter`) |
+| `frostyard/std` (`reporter` subpackage; version in [`go.mod`](../../go.mod)) | `Reporter` interface and concrete implementations (`TextReporter`, `JSONReporter`, `NoopReporter`) |
 
 ### Data Flow
 
@@ -207,7 +207,11 @@ The Makefile lint target fails when `mise.toml` pins no `golangci-lint` or the b
 
 ## Release
 
-`make bump` runs `make check`, refuses a dirty tree, tags the next semantic version with `svu next` (`.svu.yml`: `v` prefix, conventional-commit derived), and pushes the tag. The tag push runs `.github/workflows/release.yml`, which runs GoReleaser Pro against `.goreleaser.yaml` with `builds: skip: true` — no binaries, archives, or packages, only a GitHub release whose notes are grouped by conventional-commit type. Consumers upgrade with `go get github.com/frostyard/clix@<tag>`. Rationale and the protected-boundary status of these files: [ADR-0001](../adr/0001-acmm-conformance-via-canonical-aliases.md), `policies/agent-governance.json`.
+Releases follow the canonical procedure in
+[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies).
+Rationale and the protected-boundary status of these files:
+[ADR-0001](../adr/0001-acmm-conformance-via-canonical-aliases.md),
+`policies/agent-governance.json`.
 
 ## Development
 
