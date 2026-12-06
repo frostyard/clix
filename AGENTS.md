@@ -53,7 +53,9 @@ improvising, whichever agent you are:
   pin from `mise.toml`, fails with `mise install` when the binary is absent,
   warns when the installed version differs, and fails on findings; CI
   installs the same lock through `jdx/mise-action`
-- [`svu`](https://github.com/caarlos0/svu) for `make bump`; Node ≥ 20 for
+- [`svu`](https://github.com/caarlos0/svu) for `make bump` — a `PATH`
+  prerequisite, not a pinned tool; see
+  [Releases and dependencies](#releases-and-dependencies); Node ≥ 20 for
   `make ci`, whose docs-integrity step runs `node scripts/check-docs.mjs`
 
 clix is a library: there is no binary to build or install. Building and
@@ -170,9 +172,10 @@ versions and the release changelog groups by. See
 This section is the canonical release procedure; the design docs link here
 rather than restating it.
 
-- **How a release starts:** a maintainer runs [`make bump`](Makefile) on a
-  clean tree. It runs `make check`, creates an annotated `vX.Y.Z` tag, and
-  pushes it; the tag push runs
+- **How a release starts:** a maintainer runs [`make bump`](Makefile). It
+  first runs `make check`, then refuses a dirty tree before tagging (commit
+  or stash and rerun); on a clean tree it creates an annotated `vX.Y.Z` tag
+  and pushes it. The tag push runs
   [`.github/workflows/release.yml`](.github/workflows/release.yml).
 - **Who tags:** maintainers only. Agents never run `make bump`, `gh release`,
   or push a tag. `.claude/settings.json` denies `gh release`, and
@@ -182,20 +185,25 @@ rather than restating it.
 - **Tag and version:** `vMAJOR.MINOR.PATCH`, derived by `svu next` from the
   Conventional Commits, per [`.svu.yml`](.svu.yml): `v` prefix and no
   tag-pattern restriction ([tags](https://github.com/frostyard/clix/tags)).
-  Per `svu next --help`, `v0: true` prevents major version increments while
-  the current version is still v0, and `always: true` increments the patch
+  The `.svu.yml` YAML keys `v0: true` and `always: true` are the config-file
+  form of the `svu next` CLI flags `--v0` and `--always` that
+  `svu next --help` documents: `--v0` prevents major version increments
+  while the current version is still v0, and `--always` increments the patch
   when no commits trigger a version change. `svu` must be installed on
   `PATH` for `make bump`; it is a PATH prerequisite, not a version pinned
-  in this repository.
+  in this repository (this is the canonical statement — the Prerequisites
+  list links here).
 - **Release artifacts:** clix is a library. `.goreleaser.yaml` sets
   `builds: - skip: true`, so no binaries, archives, or packages are produced.
   GoReleaser Pro publishes the GitHub release and a changelog grouped by
   conventional-commit type. The release workflow runs the GoReleaser Pro
   binary at the `~> v2` range — a range, unlike the workflow's SHA-pinned
-  actions or the exact tool pins in `mise.toml`. CI's `Release config` job
-  validates `.goreleaser.yaml` before merge; `make release-check` runs the
-  same `goreleaser check` locally only when goreleaser happens to be
-  installed. Consumers upgrade with `go get github.com/frostyard/clix@<tag>`.
+  actions or the exact tool pins in `mise.toml`. The `Release config` CI job
+  that validates `.goreleaser.yaml` before merge, and the local
+  `make release-check` that runs the same check only when goreleaser is
+  installed, are described together in
+  [docs/design/quality-loop.md](docs/design/quality-loop.md#design).
+  Consumers upgrade with `go get github.com/frostyard/clix@<tag>`.
 - **Internal dependencies:** [`go.mod`](go.mod) has a direct dependency on
   `github.com/frostyard/std`; `go.mod` names its current version.
 - **External pins:** Dependabot proposes monthly grouped updates for Go modules
