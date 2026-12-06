@@ -180,14 +180,13 @@ rather than restating it.
   [`.svu.yml`](.svu.yml), and the release workflow review-required at high
   risk.
 - **Tag and version:** `vMAJOR.MINOR.PATCH`, derived by `svu next` from the
-  Conventional Commits since the last tag, per [`.svu.yml`](.svu.yml): `v`
-  prefix, Conventional Commits, `v0` allowed, and no tag-pattern restriction
-  ([tags](https://github.com/frostyard/clix/tags)); `make bump` checks a
-  clean tree before tagging. Per `svu next --help`, `v0: true` prevents
-  major version increments while the current version is still v0, and
-  `always: true` increments the patch when no commits trigger a version
-  change. `svu` must be installed on `PATH` for `make bump`; it is a PATH
-  prerequisite, not a version pinned in this repository.
+  Conventional Commits, per [`.svu.yml`](.svu.yml): `v` prefix and no
+  tag-pattern restriction ([tags](https://github.com/frostyard/clix/tags)).
+  Per `svu next --help`, `v0: true` prevents major version increments while
+  the current version is still v0, and `always: true` increments the patch
+  when no commits trigger a version change. `svu` must be installed on
+  `PATH` for `make bump`; it is a PATH prerequisite, not a version pinned
+  in this repository.
 - **Release artifacts:** clix is a library. `.goreleaser.yaml` sets
   `builds: - skip: true`, so no binaries, archives, or packages are produced.
   GoReleaser Pro publishes the GitHub release and a changelog grouped by

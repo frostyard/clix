@@ -110,13 +110,10 @@ PR template ──► review rubric ──► CI gates ──► corrections ─
 ## Release flow
 
 The canonical release procedure lives in
-[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies):
-a maintainer-only `make bump` on a clean tree pushes an annotated `vX.Y.Z`
-tag, and the tag push runs
-[.github/workflows/release.yml](../../.github/workflows/release.yml) —
-GoReleaser Pro publishes the GitHub release notes only (clix is a library,
-builds are skipped). This loop's stake in that path is the *Release config*
-gate above: it validates the same `.goreleaser.yaml` the tag push runs,
+[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies).
+This loop's stake in that path is the *Release config* gate above: it
+validates the same `.goreleaser.yaml` that
+[.github/workflows/release.yml](../../.github/workflows/release.yml) runs,
 before merge rather than on a tag push.
 
 ## Human oversight

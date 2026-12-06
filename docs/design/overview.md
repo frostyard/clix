@@ -208,12 +208,8 @@ The Makefile lint target fails when `mise.toml` pins no `golangci-lint` or the b
 ## Release
 
 Releases follow the canonical procedure in
-[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies):
-maintainer-only `make bump` on a clean tree, an annotated `vX.Y.Z` tag whose
-push runs `.github/workflows/release.yml`, and a GoReleaser Pro GitHub
-release with builds skipped — no binaries, archives, or packages, only
-release notes grouped by conventional-commit type. Rationale and the
-protected-boundary status of these files:
+[AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies).
+Rationale and the protected-boundary status of these files:
 [ADR-0001](../adr/0001-acmm-conformance-via-canonical-aliases.md),
 `policies/agent-governance.json`.
 
