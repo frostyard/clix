@@ -53,9 +53,11 @@ improvising, whichever agent you are:
   pin from `mise.toml`, fails with `mise install` when the binary is absent,
   warns when the installed version differs, and fails on findings; CI
   installs the same lock through `jdx/mise-action`
-- [`svu`](https://github.com/caarlos0/svu) for `make bump`, see
-  [Releases and dependencies](#releases-and-dependencies); Node ≥ 20 for
-  `make ci`, whose docs-integrity step runs `node scripts/check-docs.mjs`
+- [`svu`](https://github.com/caarlos0/svu) for `make bump`: a `PATH`
+  prerequisite, not version-pinned in this repository — see
+  [Releases and dependencies](#releases-and-dependencies)
+- **Node ≥ 20** for `make ci`, whose docs-integrity step runs
+  `node scripts/check-docs.mjs`
 
 clix is a library: there is no binary to build or install. Building and
 testing needs nothing beyond the Go toolchain (the e2e suite builds its own
@@ -172,9 +174,12 @@ This section is the canonical release procedure; the design docs link here
 rather than restating it.
 
 - **How a release starts:** a maintainer runs [`make bump`](Makefile). It
-  first runs `make check`, then refuses a dirty tree before tagging (commit
-  or stash and rerun); on a clean tree it creates an annotated `vX.Y.Z` tag
-  and pushes it. The tag push runs
+  first runs `make check`, then refuses any nonempty `git status --porcelain`
+  output before tagging — that includes untracked files (ignored files do
+  not block). A plain `git stash` leaves untracked files in place, so the
+  check still fails: commit them, or set untracked work aside deliberately
+  with `git stash --include-untracked`, then rerun. On a clean tree it
+  creates an annotated `vX.Y.Z` tag and pushes it. The tag push runs
   [`.github/workflows/release.yml`](.github/workflows/release.yml).
 - **Who tags:** maintainers only. Agents never run `make bump`, `gh release`,
   or push a tag. `.claude/settings.json` denies `gh release`, and
