@@ -53,9 +53,8 @@ improvising, whichever agent you are:
   pin from `mise.toml`, fails with `mise install` when the binary is absent,
   warns when the installed version differs, and fails on findings; CI
   installs the same lock through `jdx/mise-action`
-- [`svu`](https://github.com/caarlos0/svu) for `make bump`: a `PATH`
-  prerequisite, not version-pinned in this repository — see
-  [Releases and dependencies](#releases-and-dependencies)
+- Install [`svu`](https://github.com/caarlos0/svu) on `PATH` for `make bump`.
+  See [Releases and dependencies](#releases-and-dependencies).
 - **Node ≥ 20** for `make ci`, whose docs-integrity step runs
   `node scripts/check-docs.mjs`
 
@@ -174,9 +173,9 @@ This section is the canonical release procedure; the design docs link here
 rather than restating it.
 
 - **How a release starts:** a maintainer runs [`make bump`](Makefile). It
-  first runs `make check`, then refuses any nonempty `git status --porcelain`
-  output before tagging — that includes untracked files (ignored files do
-  not block). A plain `git stash` leaves untracked files in place, so the
+  first runs `make check`, then refuses to tag if `git status --porcelain`
+  reports any changes. That includes untracked files that Git does not
+  ignore. A plain `git stash` leaves untracked files in place, so the
   check still fails: commit them, or set untracked work aside deliberately
   with `git stash --include-untracked`, then rerun. On a clean tree it
   creates an annotated `vX.Y.Z` tag and pushes it. The tag push runs
