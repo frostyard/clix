@@ -40,7 +40,7 @@ improvising, whichever agent you are:
 
 ### Prerequisites
 
-- **Go 1.27.4** (`go.mod`'s `go 1.27.4` line is the only Go pin; CI's
+- **Go 1.27.5** (`go.mod`'s `go 1.27.5` line is the only Go pin; CI's
   `actions/setup-go`, `mise`, and Snowcat workers all read it, and `go.mod`
   has no `toolchain` line — baseline row B11, core ADR-0043). It is also the
   minimum Go for a module that imports clix.
