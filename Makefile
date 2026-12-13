@@ -140,7 +140,7 @@ ci: verify
 bump:
 	@$(MAKE) check
 	@if [ -n "$$(git status --porcelain)" ]; then \
-		echo "Working directory not clean. Commit or stash first."; \
+		echo "Working directory not clean. Commit changes, or stash them with 'git stash --include-untracked' (a plain stash leaves untracked files), then rerun."; \
 		exit 1; \
 	fi
 	@version=$$(svu next); \
