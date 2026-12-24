@@ -1,7 +1,0 @@
-{
-  "date": "2026-12-24",
-  "scope": "agents",
-  "correction": "State a local exception in AGENTS.md when a synced skill that AGENTS.md points to may still say otherwise; CONTRIBUTING.md stays a regular file",
-  "evidence": "independent review of commit 3c2a756, blocking finding: AGENTS.md sent agents to a synced frostyard-acmm-conformance skill that says to replace CONTRIBUTING.md with a symlink",
-  "promoted_to": "AGENTS.md"
-}

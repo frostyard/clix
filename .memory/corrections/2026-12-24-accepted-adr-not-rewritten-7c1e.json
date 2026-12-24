@@ -1,7 +1,0 @@
-{
-  "date": "2026-12-24",
-  "scope": "docs",
-  "correction": "An accepted ADR is not rewritten to record a later exception; write a new ADR that amends it in part and add only the backlink to the old one",
-  "evidence": "independent review of commit 3c2a756, blocking finding: docs/adr/0001 had its decision text edited in place, against the Conventions in docs/README.md",
-  "promoted_to": ""
-}

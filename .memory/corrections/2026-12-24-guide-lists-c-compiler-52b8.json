@@ -1,7 +1,0 @@
-{
-  "date": "2026-12-24",
-  "scope": "docs",
-  "correction": "Contributor prerequisites must name a C compiler, because make ci runs the race detector, which needs cgo",
-  "evidence": "independent review of commit 3c2a756, blocking finding: CONTRIBUTING.md listed the tools for make ci without a C compiler",
-  "promoted_to": ""
-}

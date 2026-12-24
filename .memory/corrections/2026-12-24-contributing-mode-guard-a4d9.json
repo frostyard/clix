@@ -1,7 +1,0 @@
-{
-  "date": "2026-12-24",
-  "scope": "tests",
-  "correction": "When a test drops a check because a rule changed, assert the new state: CONTRIBUTING.md must be tracked as a regular file (100644)",
-  "evidence": "independent review of commit 3c2a756, blocking finding: tests/baseline/baseline_test.go still passed with CONTRIBUTING.md turned back into a symlink",
-  "promoted_to": ""
-}

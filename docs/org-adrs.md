@@ -30,6 +30,7 @@ The ones that bind clix:
 - [ADR-0078 — Sort pull requests by levels L1 to L4](https://github.com/frostyard/core/blob/main/docs/adr/0078-sort-pull-requests-by-levels-l1-to-l4.md) — [`.github/risk-paths.json`](../.github/risk-paths.json) is version 2 with a `level` on each glob and a `default_level`, and the caller adds the level label (L1 and L2 also add `risk:high`); guarded by `tests/baseline/baseline_test.go`
 - [ADR-0081 — Store each correction in a file of its own](https://github.com/frostyard/core/blob/main/docs/adr/0081-store-each-correction-in-a-file-of-its-own.md) — each correction record is 1 file in `.memory/corrections/` (amends ADR-0018 and ADR-0071 in part)
 - [ADR-0097 — Give contributors their own guide](https://github.com/frostyard/core/blob/main/docs/adr/0097-give-contributors-their-own-guide.md) — [CONTRIBUTING.md](../CONTRIBUTING.md) is a regular file for contributors, not a symlink to `AGENTS.md` (amends ADR-0029 in part); recorded here in [ADR-0002](adr/0002-give-contributors-their-own-guide.md)
+- [ADR-0098 — Let tests serve as correction records](https://github.com/frostyard/core/blob/main/docs/adr/0098-let-tests-serve-as-correction-records.md) — a blocking review fix keeps its same-PR guard, and a record in [`.memory/`](../.memory/README.md) is only for a lesson worth keeping that a test cannot catch (amends ADR-0081 in part)
 
 Not applicable:
 [ADR-0070](https://github.com/frostyard/core/blob/main/docs/adr/0070-build-tool-docs-sites-with-materialx-on-github-pages.md)
