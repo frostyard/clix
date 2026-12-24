@@ -90,9 +90,10 @@ PR template ──► review rubric ──► CI gates ──► corrections ─
      not by itself prove every production function was exercised. There is
      no coverage service, and `make test-cover` still produces a local
      `coverage.html` for inspection. The floor may tighten, never loosen.
-- **Learn** — corrections land in
+- **Learn** — a test that catches a mistake is its record; only a lesson
+  worth keeping that no test can catch lands in
   [.memory/corrections/](../../.memory/README.md) (1 file for each record,
-  five-field schema, never removed or renamed) and are promoted into `AGENTS.md`, docs, or skills;
+  five-field schema, never removed or renamed) and is promoted into `AGENTS.md`, docs, or skills;
   promotion is the only sanctioned duplication. Session continuity lives in
   [.claude/session-summary.md](../../.claude/session-summary.md).
 - **Enforce mechanically** — [.claude/settings.json](../../.claude/settings.json)

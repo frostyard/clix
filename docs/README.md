@@ -19,6 +19,8 @@ shape, [core ADR-0025](https://github.com/frostyard/core/blob/main/docs/adr/0025
   real trees for directory criteria, the docs-integrity gate, the Fluent
   enrollment surface (`policies/agent-governance.json`), and the GoReleaser
   release flow behind `make bump`
+- [0002 — Give contributors their own guide](adr/0002-give-contributors-their-own-guide.md)
+  — `CONTRIBUTING.md` is a regular file, not an alias; amends 0001 in part
 
 Org-wide decisions binding this repo are listed in [org-adrs.md](org-adrs.md).
 

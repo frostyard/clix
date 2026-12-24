@@ -8,10 +8,9 @@ individual CLIs only define their own commands and business logic. Start at
 [docs/design/overview.md](docs/design/overview.md) for codebase context before
 performing tasks.
 
-This file (`AGENTS.md`) is the CANONICAL agent instructions **and** the
-contributing guide — `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`,
-`.cursorrules`, and `.github/copilot-instructions.md` are symlinks to it, and
-`.claude/skills` symlinks to `.agents/skills/`
+This file (`AGENTS.md`) is the CANONICAL agent instructions — `CLAUDE.md`,
+`GEMINI.md`, `.cursorrules`, and `.github/copilot-instructions.md` are
+symlinks to it, and `.claude/skills` symlinks to `.agents/skills/`
 ([ADR-0001](docs/adr/0001-acmm-conformance-via-canonical-aliases.md); pattern
 from
 [frostyard/core ADR-0002](https://github.com/frostyard/core/blob/main/docs/adr/0002-agent-portable-instruction-surface.md),
@@ -19,8 +18,10 @@ from
 and
 [ADR-0029](https://github.com/frostyard/core/blob/main/docs/adr/0029-acmm-conformance-via-canonical-aliases.md)).
 Edit only the canonical paths; keep content tool-agnostic. Conformance alias
-symlinks are listed in ADR-0001 — edit their canonical targets, never the
-aliases.
+symlinks are listed in ADR-0001, as amended by
+[ADR-0002](docs/adr/0002-give-contributors-their-own-guide.md) — edit their
+canonical targets, never the aliases. [CONTRIBUTING.md](CONTRIBUTING.md) stays
+a regular file here, whatever an older synced skill says.
 
 ## Skills (follow these for common tasks)
 

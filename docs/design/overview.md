@@ -210,7 +210,9 @@ The Makefile lint target fails when `mise.toml` pins no `golangci-lint` or the b
 Releases follow the canonical procedure in
 [AGENTS.md → Releases and dependencies](../../AGENTS.md#releases-and-dependencies).
 Rationale and the protected-boundary status of these files:
-[ADR-0001](../adr/0001-acmm-conformance-via-canonical-aliases.md),
+[ADR-0001](../adr/0001-acmm-conformance-via-canonical-aliases.md), amended in
+part by [ADR-0002](../adr/0002-give-contributors-their-own-guide.md) (the
+contributor guide),
 `policies/agent-governance.json`.
 
 ## Development
