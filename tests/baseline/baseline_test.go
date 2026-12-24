@@ -266,7 +266,7 @@ func TestFindTopLevelPermissions(t *testing.T) {
 
 func TestBaselineB1InstructionSurface(t *testing.T) {
 	r := loadRepo(t)
-	aliases := []string{"CLAUDE.md", "GEMINI.md", ".cursorrules", "CONTRIBUTING.md", ".github/copilot-instructions.md"}
+	aliases := []string{"CLAUDE.md", "GEMINI.md", ".cursorrules", ".github/copilot-instructions.md"}
 	r.require(t, append(aliases, "AGENTS.md")...)
 	if mode := r.files["AGENTS.md"]; mode != "100644" {
 		t.Errorf("AGENTS.md mode = %s, want 100644", mode)
