@@ -107,7 +107,9 @@ verify:
 	$(GO) test ./...
 
 ## check: Run fmt, lint, test, and the coverage floor
-check: fmt lint test test-coverage-check coverage-check
+# Grade only after test has successfully written this run's profile.
+check: fmt lint test test-coverage-check
+	@$(MAKE) --no-print-directory coverage-check
 
 # `ci` is this repository's canonical local gate (core ADR-0022, ADR-0044), not
 # a reproduction of the GitHub Actions workflow. It runs `make verify` first
