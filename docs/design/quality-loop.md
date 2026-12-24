@@ -60,8 +60,9 @@ PR template ──► review rubric ──► CI gates ──► corrections ─
     the aggregate clears the floor (`scripts/check-coverage.sh`, ported from
     updex), *Race Detection*
     (`go test -race ./...`), *Verify* (`go mod tidy` drift, `go vet`,
-    `gofmt`) — `make check` (fmt → lint → test → test-coverage-check →
-    coverage-check) reproduces the local subset.
+    `gofmt`) — `make check` reproduces the local subset. With `make -j
+    check`, formatting, lint, tests and the coverage script self-test can
+    run in parallel; the coverage floor runs only after they succeed.
   - *Docs integrity* (`docs-gate`): `node scripts/check-docs.mjs` checks
     docs-index coverage, relative-link integrity, symlink resolution, and the
     documented CI job inventory against
