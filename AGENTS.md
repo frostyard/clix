@@ -286,7 +286,9 @@ file each under `.memory/corrections/`, drained into `docs/`).
    sure it passes; `go mod tidy` must leave `go.mod`/`go.sum` unchanged.
 5. Update the documentation and add tests for your change (a `_test.go`
    next to the source file; `tests/e2e/` for behavior only a built binary
-   shows).
+   shows). When a command in [CONTRIBUTING.md](CONTRIBUTING.md) needs a
+   new tool, add it to that guide's prerequisites. Never rewrite an accepted
+   ADR: amend it with a new one.
 6. Open the PR with a description of what changed and why, and link any
    related issue ([`.github/pull_request_template.md`](.github/pull_request_template.md)
    walks through it).
