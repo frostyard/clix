@@ -2,9 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-08-18
-- **Amended:** 2026-12-24 — `CONTRIBUTING.md` is no longer an alias of
-  `AGENTS.md`. It is a regular file written for contributors
-  ([core ADR-0097](https://github.com/frostyard/core/blob/main/docs/adr/0097-give-contributors-their-own-guide.md)).
+- Amended in part by: [ADR-0002](0002-give-contributors-their-own-guide.md)
 
 ## Context
 
@@ -43,10 +41,9 @@ core ADR-0002 rejected.
 
 ## Decision
 
-`AGENTS.md` is the single canonical instruction file (core ADR-0002/0018
-pattern, already binding via [org-adrs.md](../org-adrs.md)).
-[`CONTRIBUTING.md`](../../CONTRIBUTING.md) is the contributing guide, a regular
-file of its own. ACMM's required paths are satisfied by
+`AGENTS.md` is the single canonical instruction file **and** the contributing
+guide (core ADR-0002/0018 pattern, already binding via
+[org-adrs.md](../org-adrs.md)). ACMM's required paths are satisfied by
 **committed relative symlinks to canonical content** wherever a canonical
 equivalent exists, and by genuinely new artifacts only where none does.
 Canonical content lives where org conventions put it — the four-category
@@ -59,6 +56,7 @@ The alias table (edit the targets, never the aliases):
 | `CLAUDE.md` | `AGENTS.md` | agent surface (core ADR-0002/0018) |
 | `GEMINI.md` | `AGENTS.md` | agent surface (core ADR-0002/0018) |
 | `.cursorrules` | `AGENTS.md` | cursor rules |
+| `CONTRIBUTING.md` | `AGENTS.md` | contributing guide |
 | `.github/copilot-instructions.md` | `../AGENTS.md` | agent surface (core ADR-0002) |
 | `.claude/skills` | `../.agents/skills` | simple skills |
 | `docs/metrics.md` | `specs/pr-acceptance-metric.md` | PR acceptance metric |
@@ -81,7 +79,7 @@ Rules:
   boundaries review-required at high risk), `.agents/skills/`, and
   `docs/README.md`.
 - Genuinely new artifacts, each doing real work: the merged `AGENTS.md`
-  (development rules, release flow, repository boundary);
+  (contributing guide, release flow, repository boundary);
   [`tests/e2e/`](../../tests/e2e/README.md) — a black-box suite that builds
   `tests/e2e/exampletool` (a consumer wired the way `README.md` prescribes)
   and asserts `--version`, the stdout/stderr split, Silent > JSON > Text, the
@@ -127,7 +125,7 @@ Rules:
 - The e2e suite builds a binary with the `go` toolchain on `PATH` inside
   `go test ./...`; it exits early when none is present.
 - Contingency: if the ACMM evaluator rejects a symlink for one of the file
-  criteria (cursor rules, acceptance metric, review
+  criteria (contributing guide, cursor rules, acceptance metric, review
   rubric, quality dashboard), that alias is replaced by a real stub file
   pointing at the canonical doc — a one-commit change that does not reverse
   this decision.

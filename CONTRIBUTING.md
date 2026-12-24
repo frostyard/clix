@@ -6,7 +6,8 @@ display.
 
 ## Build and test
 
-You need Git, Make, Node.js 20 or newer, and [mise](https://mise.jdx.dev/),
+You need Git, Make, a C compiler (for the race detector), Node.js 20 or newer,
+and [mise](https://mise.jdx.dev/),
 [activated in your shell](https://mise.jdx.dev/getting-started.html). From your
 clone:
 

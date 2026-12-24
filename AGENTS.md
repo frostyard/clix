@@ -18,10 +18,10 @@ from
 and
 [ADR-0029](https://github.com/frostyard/core/blob/main/docs/adr/0029-acmm-conformance-via-canonical-aliases.md)).
 Edit only the canonical paths; keep content tool-agnostic. Conformance alias
-symlinks are listed in ADR-0001 — edit their canonical targets, never the
-aliases. The contributor guide, [CONTRIBUTING.md](CONTRIBUTING.md), is a
-separate regular file
-([core ADR-0097](https://github.com/frostyard/core/blob/main/docs/adr/0097-give-contributors-their-own-guide.md)).
+symlinks are listed in ADR-0001, as amended by
+[ADR-0002](docs/adr/0002-give-contributors-their-own-guide.md) — edit their
+canonical targets, never the aliases. [CONTRIBUTING.md](CONTRIBUTING.md) stays
+a regular file here, whatever an older synced skill says.
 
 ## Skills (follow these for common tasks)
 
