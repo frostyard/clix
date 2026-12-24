@@ -27,8 +27,8 @@ Open a pull request and tell us:
 - how you tested it;
 - anything you are unsure about.
 
-Start the title with the kind of change, and the part it touches if that helps,
-for example `fix(flags): ...` or `docs: ...`. Maintainers take care of review
+Start the title with the kind of change, for example `fix(flags): ...` or
+`docs(readme): ...`. Maintainers take care of review
 levels, labels and internal records.
 
 [How we work at Frostyard](https://github.com/frostyard/core/blob/main/CONTRIBUTING.md)
