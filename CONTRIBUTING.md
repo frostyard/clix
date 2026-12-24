@@ -13,7 +13,7 @@ clone:
 
 ```sh
 mise install   # Go and the linter, at the versions this project uses
-make ci        # everything: lint, docs checks, tests and test coverage
+make ci        # the full local gate: lint, docs checks, tests and test coverage
 ```
 
 While you work, `make test` runs just the tests and `make fmt` formats the code.
@@ -27,8 +27,9 @@ Open a pull request and tell us:
 - how you tested it;
 - anything you are unsure about.
 
-Start the title with the kind of change, for example `fix: ...`, `feat: ...` or
-`docs: ...`. Maintainers take care of review levels, labels and internal records.
+Start the title with the kind of change and the part it touches, for example
+`fix(flags): ...` or `docs(readme): ...`. Maintainers take care of review
+levels, labels and internal records.
 
 [How we work at Frostyard](https://github.com/frostyard/core/blob/main/CONTRIBUTING.md)
 explains who decides, what review a change needs, and what to expect.
